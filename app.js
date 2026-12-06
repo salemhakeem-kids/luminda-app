@@ -27,7 +27,7 @@ async function send(){
  if(used()>=FREE_PER_DAY){ add("assistant", t.lim); return; }
  inp.value=""; add("user", text); hist.push({role:"user",content:text}); setUsed(used()+1); ui();
  const w = add("assistant","…");
- try{ const r=await fetch("/api/chat",{method:"POST",headers:{"Content-Type":"application/json"},body:JSON.stringify({messages:hist})}); const j=await r.json();
+ try{ const r=await fetch("/api/chat",{method:"POST",headers:{"Content-Type":"application/json"},body:JSON.stringify({messages:hist,lang})}); const j=await r.json();
   if(!r.ok||j.error) throw 0; w.textContent=j.text; hist.push({role:"assistant",content:j.text}); }
  catch(e){ w.textContent=t.err; hist.pop(); }
 }
