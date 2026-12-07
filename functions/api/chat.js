@@ -37,7 +37,9 @@ export async function onRequestPost({request, env}) {
     const r = await env.AI.run(model, {messages:[{role:"system",content:SYSTEM},...msgs], max_tokens: model===MODELS[1] ? 1500 : 700});
     const text = r.response ?? r.choices?.[0]?.message?.content ?? "";
     const n = Number(r.usage?.neurons) || NEURON_RESERVE;
-    await env.KV.put(gk, String(gUsed + n), {expirationTtl:172800});
+    // Sampled global counter: write on about 1 in 8 messages, adding 8x the usage.
+    // Keeps KV writes near 1 per message (free plan allows 1,000 writes/day). Approximate by design.
+    if (Math.random() < 1/8) { const g2 = parseFloat(await env.KV.get(gk) || "0"); await env.KV.put(gk, String(g2 + n*8), {expirationTtl:172800}); }
     return Response.json({text, left: DAILY_PER_USER-(used+1), ms: Date.now()-t0});
   } catch(e) { return Response.json({error:"model error"},{status:500}); }
 }
