@@ -4,7 +4,7 @@ const anc = (location.ancestorOrigins && location.ancestorOrigins.length ? Array
 const SANDBOX = !/pinet\.com/i.test(anc);
 const hasPi = typeof Pi !== "undefined"; try { if (hasPi) Pi.init({version:"2.0", sandbox:SANDBOX}); } catch(e) {}
 const $ = s => document.querySelector(s);
-const FREE_PER_DAY = 10;
+const FREE_PER_DAY = 50;
 const L = {
  ar:{n:"العربية",dir:"rtl",ph:"اكتب رسالتك...",hi:"أهلاً! أنا لوميندا. أكتب، أترجم، أجيب عن أسئلتك وأقترح أفكاراً. كيف أساعدك؟",q:"رسائل مجانية اليوم:",err:"حدث خطأ، حاول مرة أخرى.",lim:"انتهت الرسائل المجانية اليوم.",auth:"افتح التطبيق في متصفح Pi وسجّل الدخول عبر Pi للدردشة. بطاقات المساعدة متاحة دائماً.",busy:"الخدمة مشغولة اليوم، حاول غداً.",cards:"مساعدة سريعة"},
  en:{n:"English",dir:"ltr",ph:"Type your message...",hi:"Hi! I'm Luminda. I write, translate, answer questions and brainstorm ideas. How can I help?",q:"Free messages today:",err:"Something went wrong, please try again.",lim:"You used today's free messages.",auth:"Open this app in Pi Browser and sign in with Pi to chat. The help cards always work.",busy:"The service is at capacity today, please try tomorrow.",cards:"Quick help"},
