@@ -2,7 +2,7 @@
 const MODELS = ["@cf/mistralai/mistral-small-3.1-24b-instruct","@cf/qwen/qwen3.8-27b","@cf/meta/llama-3.3-70b-instruct-fp8-fast"];
 const DEFAULT = MODELS[0]; // cheapest good all-round model; Chinese uses Qwen
 const SYSTEM = "You are Luminda, a friendly, helpful general assistant. You write, translate, answer questions and brainstorm ideas. Always reply in the same language the user writes in (Arabic, English, Chinese, Italian, French, German or Persian) unless asked to translate. Be clear and concise. Do not give harmful, hateful or sexual content.";
-const DAILY_PER_USER = 10;      // messages per Pi uid per UTC day
+const DAILY_PER_USER = 50;      // messages per Pi uid per UTC day
 const GLOBAL_NEURON_STOP = 7000; // stop below the 10,000 free neurons/day
 const NEURON_RESERVE = 450;      // worst case seen for one message
 const day = () => new Date().toISOString().slice(0,10);
